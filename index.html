@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#49344f">
+<title>The Flower Garden Game</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<main class="game-card">
+<header><p class="ornament">✿ THE LITTLE FLOWER GARDEN ✿</p><p class="eyebrow">A RECREATIONAL MATH CHALLENGE</p></header>
+
+<section id="home-screen" class="screen">
+<div class="hero-flower" aria-hidden="true">🌷 ✿ 🌼</div>
+<h1>15 Flower Game</h1>
+<p class="subtitle">A little strategy can make your garden bloom.</p>
+<p class="intro-copy">Pick flowers, think ahead, and discover the number pattern that can lead you to victory.</p>
+<div class="button-row">
+<button id="how-to-play" class="button secondary">How to Play</button>
+<button id="play-button" class="button primary">Play the Game</button>
+</div>
+</section>
+
+<section id="instructions-screen" class="screen" hidden>
+<p class="section-kicker">✿ YOUR GARDEN GUIDE ✿</p><h1>How to Play</h1>
+<div class="rules"><ol>
+<li>Start with <strong>15 flowers</strong> in the garden.</li>
+<li>On your turn, pick <strong>1, 2, or 3 flowers</strong>.</li>
+<li>The computer takes its turn after you.</li>
+<li>Keep taking turns until no flowers remain.</li>
+<li>The player who picks the <strong>last flower wins</strong>.</li>
+</ol></div>
+<div class="math-note">
+<h2>The Math Behind the Garden</h2>
+<p>Because each turn allows 1, 2, or 3 flowers, groups of <strong>4</strong> are important. Try to leave your opponent with <strong>12, 8, 4, or 0</strong> flowers.</p>
+<p class="equation">3 + 1 = 4 &nbsp; · &nbsp; 2 + 2 = 4 &nbsp; · &nbsp; 1 + 3 = 4</p>
+<p>If your opponent picks 1, you can pick 3. If they pick 2, you pick 2. If they pick 3, you pick 1. Together, each pair of turns removes 4 flowers.</p>
+</div>
+<div class="button-row"><button id="back-home" class="button secondary">Back</button><button id="play-now" class="button primary">I'm Ready</button></div>
+</section>
+
+<section id="turn-screen" class="screen" hidden>
+<p class="section-kicker">✿ BEFORE THE GAME ✿</p><h1>Who Goes First?</h1>
+<p class="subtitle">Choose who will pick the first flower.</p>
+<div class="choice-grid">
+<button id="player-first" class="choice-card"><span class="choice-icon">🧑‍🌾</span><strong>Player First</strong><small>You make the first move.</small></button>
+<button id="computer-first" class="choice-card"><span class="choice-icon">🤖</span><strong>Computer First</strong><small>The computer starts.</small></button>
+</div>
+<button id="turn-back" class="text-button">Back to Instructions</button>
+</section>
+
+<section id="game-screen" class="screen" hidden>
+<p class="section-kicker">✿ THE FLOWER GARDEN ✿</p><h1>Pick Your Flowers</h1>
+<div class="game-status-row"><span class="status-label">CURRENT TURN</span><span id="turn-badge" class="turn-badge">Your turn</span></div>
+<div class="garden-board">
+<div class="garden-topline"><span>FLOWERS IN THE GARDEN</span><span><strong id="remaining">15</strong> / 15</span></div>
+<div id="flower-pile" class="flower-pile" aria-label="Flowers remaining"></div>
+<p id="status" class="status-message" aria-live="polite">Your turn! Pick 1, 2, or 3 flowers.</p>
+</div>
+<div class="pick-area"><p class="small-label">HOW MANY WILL YOU PICK?</p>
+<div class="button-row pick-buttons">
+<button class="button pick-button" data-take="1">Pick 1</button>
+<button class="button pick-button" data-take="2">Pick 2</button>
+<button class="button pick-button" data-take="3">Pick 3</button>
+</div></div>
+<div class="strategy-panel">
+<div class="strategy-heading"><h2>Garden Strategy</h2><span>✧</span></div>
+<p id="strategy-hint"></p>
+<button id="strategy-toggle" class="text-button" aria-expanded="false" aria-controls="strategy-details">Why does this work?</button>
+<div id="strategy-details" hidden>
+<p>Each player can take 1, 2, or 3 flowers. Try to make the total number removed by you and your opponent equal 4 across each pair of turns.</p>
+<p>Match the opponent's move so the two moves add up to 4: 1 and 3, 2 and 2, or 3 and 1. This can leave 12, then 8, then 4, then 0 for your opponent.</p>
+</div></div>
+<section id="result-panel" class="result-panel" hidden aria-live="polite">
+<p class="section-kicker">✿ GARDEN RESULT ✿</p><h2 id="result-title">Well Played!</h2>
+<p id="result-message"></p><p id="result-math" class="result-math"></p>
+<button id="restart" class="button primary">Play Again</button><button id="home-button" class="button secondary">Home</button>
+</section>
+</section>
+<footer>✧ THINK • PICK • LET YOUR STRATEGY BLOOM ✧</footer>
+</main>
+<script src="script.js?v=3"></script>
+</body>
+</html>

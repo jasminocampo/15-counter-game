@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--plum:#523c5b;--lavender:#92749a;--cream:#fbf5e9;--paper:#f0e6d8;--gold:#b69a72;--ink:#49394d;--muted:#86758a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{min-height:100vh;margin:0;padding:28px 16px;display:grid;place-items:center;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 20%,#876d89 0,transparent 36%),radial-gradient(ellipse at 90% 85%,#806780 0,transparent 34%),linear-gradient(135deg,#382842,#624968 55%,#44314e)}
+.game-card{width:min(100%,760px);padding:clamp(24px,5vw,48px);text-align:center;background:var(--cream);border:4px double var(--gold);border-radius:18px;box-shadow:0 22px 60px #21162970;position:relative;overflow:hidden}
+.game-card:before,.game-card:after{content:"✿";position:absolute;color:#cbb5c5;opacity:.35;font-size:44px;pointer-events:none}
+.game-card:before{top:16px;left:18px}.game-card:after{bottom:12px;right:18px}
+.ornament,.section-kicker{color:var(--lavender);letter-spacing:3px;font-size:12px;font-weight:700}
+.eyebrow,.small-label,.status-label{color:#9b8064;letter-spacing:2px;font-size:10px;font-weight:700}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--plum)}
+h1{margin:8px 0 10px;font-size:clamp(42px,8vw,62px);line-height:1}
+h2{margin:0 0 10px;font-size:30px}p{line-height:1.65}
+.subtitle{margin:12px auto 22px;color:var(--muted);max-width:520px}.intro-copy{max-width:480px;margin:0 auto 26px;color:#75677a}
+.hero-flower{margin:22px 0 8px;font-size:clamp(38px,8vw,58px);letter-spacing:10px}
+.screen{animation:pageIn .35s ease both}@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.button-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+.button{border:1px solid var(--lavender);border-radius:999px;padding:13px 24px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.button:hover:not(:disabled),.choice-card:hover{transform:translateY(-2px);box-shadow:0 7px 16px #523c5b20}
+.button:focus-visible,.choice-card:focus-visible,.text-button:focus-visible{outline:3px solid #c19bc4;outline-offset:3px}
+.primary{background:var(--plum);color:#fffaf2}.primary:hover:not(:disabled){background:#765b80}
+.secondary{background:transparent;color:var(--plum)}.secondary:hover:not(:disabled){background:#eee4ef}
+.button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.rules,.math-note{margin:22px auto;padding:20px 24px;max-width:590px;text-align:left;background:var(--paper);border:1px solid #d7c5aa;border-radius:14px;line-height:1.8}
+.rules ol{padding-left:22px;margin:0}.rules li{padding:3px 0 3px 5px}
+.math-note{background:#f1eaf0;border-color:#d6c3d7}.math-note h2{font-size:27px}.math-note p{margin:8px 0}
+.equation{text-align:center;padding:10px;color:var(--plum);font-weight:700;background:#fffaf2;border-radius:8px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin:28px auto 20px}
+.choice-card{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;color:var(--plum);background:#f1eaf0;border:1px solid #cbb5ce;border-radius:15px;cursor:pointer;font:inherit;transition:.18s}
+.choice-card strong{font-size:16px}.choice-card small{color:var(--muted)}.choice-icon{font-size:34px}
+.text-button{border:0;background:transparent;color:#806387;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px;font:600 13px 'DM Sans',sans-serif}
+.game-status-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 10px;padding:0 4px}
+.turn-badge{display:inline-block;padding:7px 13px;border-radius:999px;background:#e7eee2;color:#52684c;font-size:12px;font-weight:700}
+.turn-badge.computer{background:#eee5f0;color:#765b80}
+.garden-board{padding:20px;background:linear-gradient(#f1e8dcdd,#f1e8dcdd),repeating-linear-gradient(0deg,transparent 0 24px,#d7c6ad 25px 26px);border:1px solid #d5c2a4;border-radius:16px}
+.garden-topline{display:flex;justify-content:space-between;align-items:center;color:#8d7865;font-size:11px;font-weight:700;letter-spacing:1.5px}
+#remaining{color:var(--plum);font-size:22px}
+.flower-pile{min-height:132px;display:grid;grid-template-columns:repeat(5,minmax(32px,1fr));align-items:center;justify-items:center;gap:7px;max-width:440px;margin:16px auto 8px}
+.flower{display:inline-grid;place-items:center;width:48px;height:48px;font-size:31px;border-radius:50%;animation:bloom .28s ease both;filter:drop-shadow(0 3px 2px #5b405022)}
+@keyframes bloom{from{opacity:0;transform:scale(.45) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.status-message{margin:12px 0 0;min-height:28px;color:var(--plum);font-weight:600}
+.pick-area{margin:22px 0}.pick-buttons .button{min-width:112px}
+.pick-button{background:#765b80;color:white}.pick-button:hover:not(:disabled){background:#92749a}
+.strategy-panel{padding:17px 20px;text-align:left;background:#edf0e8;border:1px solid #cbd5c3;border-radius:14px}
+.strategy-heading{display:flex;align-items:center;justify-content:space-between}.strategy-heading h2{margin:0;font-size:25px;color:#5d7057}
+.strategy-heading span{color:#84947a;font-size:24px}#strategy-hint{margin:8px 0 0;color:#52684c;font-weight:600}
+#strategy-details{margin-top:10px;padding-top:10px;border-top:1px solid #cbd5c3;color:#5c6857;font-size:13px}#strategy-details p{margin:7px 0}
+.result-panel{margin-top:20px;padding:24px;background:#f1eaf0;border:1px solid #d6c3d7;border-radius:15px;animation:pageIn .35s ease both}
+.result-panel h2{font-size:34px}.result-math{padding:12px;background:#fffaf2;border-radius:9px;color:var(--plum);font-weight:600}
+footer{margin-top:30px;color:#a38b9e;font-size:10px;letter-spacing:2px}
+@media(max-width:520px){body{padding:12px}.game-card{padding:28px 17px}.choice-grid{grid-template-columns:1fr}.choice-card{min-height:125px}.flower-pile{grid-template-columns:repeat(5,minmax(28px,1fr));gap:3px}.flower{width:39px;height:39px;font-size:27px}.garden-board{padding:14px 10px}.pick-buttons{gap:5px}.pick-buttons .button{min-width:88px;padding:12px 14px}.game-status-row{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
