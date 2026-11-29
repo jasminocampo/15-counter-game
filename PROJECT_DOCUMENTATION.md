@@ -1,4 +1,4 @@
-# 15 Flower Game — Project Documentation
+# 15 Flower Game 
 
 ## 1. Game overview
 The 15 Flower Game is a two-player recreational mathematics game. The player competes against a computer. The game begins with 15 flowers. On each turn, a player may pick 1, 2, or 3 flowers. The player who picks the final flower wins.
